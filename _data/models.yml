@@ -1,6 +1,6 @@
 # Model reference data for the /models/ page.
 # Hand-curated from Hugging Face cards, vendor blogs, arXiv and OpenRouter.
-# All linked sources are on the page itself. Data checked 2026-11-08.
+# All linked sources are on the page itself. Data checked 2026-12-05.
 #
 # Columns map 1:1 onto the rendered header row:
 #   name/url · released · type · params · ~int4 · context · modes · think · bench · license · best_for · status
@@ -226,6 +226,42 @@
   bench: 'LiveCodeBench 73.5 † · GPQA 63.4 †'
   license: LFM Open License v1.0 (<$10M rev)
   best_for: 'edge optimised; hybrid fast path'
+  status: current
+
+- name: Granite-4.2-3b
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-4.2-3b
+  type: llm
+  released: '2026-08'
+  params_b: 3.66
+  params_label: 3.4B-ish (3B dense)
+  size_gb: 1.9
+  size_label: '~1.9 GB'
+  context_raw: 131072
+  context_label: 128K (512K ext)
+  modes: 'text → text'
+  think: opt
+  bench: 'MMLU-Pro 67.8 †'
+  license: Apache-2.0
+  best_for: 'thinking + tool calling; 12 langs'
+  status: current
+
+- name: Nemotron-3.5-Bolt-E2B-2GB
+  org: NVIDIA
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB
+  type: llm
+  released: '2026-11'
+  params_b: 2.3
+  params_label: 2.3B eff (Gemma-4-E2B base)
+  size_gb: 2.0
+  size_label: '~2.0 GB (Q4_K_M GGUF in repo)'
+  context_raw: 65536
+  context_label: 64K in / 64K out
+  modes: 'text → text'
+  think: no
+  bench: 'RoleBench 39.5 · IFBench 49.8 (Q4_K_M †)'
+  license: OpenMDW-1.1 + Apache-2.0 base
+  best_for: 'voice/device assistants; pre-quantized'
   status: current
 
 # ── small native-multimodal / vision models (image · video in) ───────────────
@@ -554,6 +590,60 @@
   best_for: 'edge dense VLM; strong EN/FR'
   status: current
 
+- name: granite-docling-v2-500m
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-docling-v2-500m
+  type: vlm
+  released: '2026-07'
+  params_b: 0.58
+  params_label: '~577M'
+  size_gb: 0.32
+  size_label: '~0.32 GB (+GGUF/MLX)'
+  context_raw: 0
+  context_label: UNVERIFIED
+  modes: 'image → structured doc'
+  think: no
+  bench: 'UNVERIFIED — see card charts'
+  license: Apache-2.0
+  best_for: 'document parsing / OCR at 0.5B; ~14 langs'
+  status: current
+
+- name: granite-docling-v2-2b
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-docling-v2-2b
+  type: vlm
+  released: '2026-11'
+  params_b: 2.68
+  params_label: 2.68B
+  size_gb: 1.4
+  size_label: '~1.4 GB (+GGUF/MLX)'
+  context_raw: 0
+  context_label: UNVERIFIED
+  modes: 'image → structured doc'
+  think: no
+  bench: 'UNVERIFIED — see card charts'
+  license: Apache-2.0
+  best_for: 'higher-quality doc parsing / OCR'
+  status: current
+
+- name: granite-vision-5.0-4b
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-vision-5.0-4b
+  type: vlm
+  released: '2026-10'
+  params_b: 4.0
+  params_label: 4.0B (3.4 + 0.4 SigLIP2)
+  size_gb: 2.4
+  size_label: '~2.4 GB incl vision (est.)'
+  context_raw: 0
+  context_label: UNVERIFIED
+  modes: 'text · image → text'
+  think: no
+  bench: 'UNVERIFIED — see card charts'
+  license: Apache-2.0
+  best_for: 'granite-4.1-3b + SigLIP2 vision; 12 langs'
+  status: current
+
 # ── speech-to-text (audio in → text out) ─────────────────────────────────────
 
 - name: Moonshine-tiny · base
@@ -688,7 +778,7 @@
   type: stt
   released: '2024-07'
   params_b: 0.234
-  params_label: ~234M
+  params_label: '~234M'
   size_gb: 0.12
   size_label: '~0.12 GB'
   context_raw: 0
@@ -736,6 +826,96 @@
   best_for: 'EN+DE/FR/ES ASR+translate 4L'
   status: current
 
+- name: Qwen3-ASR-1.7B
+  org: Alibaba
+  url: https://huggingface.co/Qwen/Qwen3-ASR-1.7B
+  type: stt
+  released: '2026-01'
+  params_b: 2.35
+  params_label: 1.7B name · 2.35B total
+  size_gb: 1.1
+  size_label: '~1.1 GB + audio enc (est.)'
+  context_raw: 0
+  context_label: '—'
+  modes: 'audio → text (30 langs + 22 dialects)'
+  think: '~'
+  bench: 'WER 1.24/2.92 (LS †6/26) · EN 6.1 (11/26 †)'
+  license: Apache-2.0
+  best_for: 'best multilingual open ASR ≤2.5B'
+  status: current
+
+- name: Canary-Qwen-2.5B
+  org: NVIDIA
+  url: https://huggingface.co/nvidia/canary-qwen-2.5b
+  type: stt
+  released: '2025-06'
+  params_b: 2.56
+  params_label: 2.56B
+  size_gb: 1.4
+  size_label: '~1.4 GB incl enc (est.)'
+  context_raw: 0
+  context_label: '—'
+  modes: 'audio → text (EN only)'
+  think: '~'
+  bench: 'WER 1.61 / 3.10 (LS, card †)'
+  license: CC-BY-4.0
+  best_for: 'most accurate open EN ASR ~2.5B'
+  status: current
+
+- name: nemotron-3.5-asr-streaming-0.6b
+  org: NVIDIA
+  url: https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b
+  type: stt
+  released: '2026-05'
+  params_b: 0.638
+  params_label: 638M
+  size_gb: 0.32
+  size_label: '~0.32 GB'
+  context_raw: 0
+  context_label: '—'
+  modes: 'audio → text (streaming · 34 langs)'
+  think: '~'
+  bench: 'WER ~4-9 (FLEURS streaming †)'
+  license: OpenMDW-1.1
+  best_for: 'streaming on-device ASR; low TTFT'
+  status: current
+
+- name: granite-speech-5.0-2b
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-speech-5.0-2b
+  type: stt
+  released: '2026-10'
+  params_b: 2.31
+  params_label: 2.3B
+  size_gb: 1.2
+  size_label: '~1.2 GB + GGUF/ONNX'
+  context_raw: 0
+  context_label: '—'
+  modes: 'audio → text + AST (en·fr·de·es·pt·ja)'
+  think: '~'
+  bench: 'UNVERIFIED as text (card charts)'
+  license: Apache-2.0
+  best_for: 'multilingual ASR + translation'
+  status: current
+
+- name: granite-speech-5.0-470m-turboctc
+  org: IBM
+  url: https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc
+  type: stt
+  released: '2026-08'
+  params_b: 0.473
+  params_label: 473M
+  size_gb: 0.24
+  size_label: '~0.24 GB + GGUF/ONNX'
+  context_raw: 0
+  context_label: '—'
+  modes: 'audio → text (7 langs) + punct/case'
+  think: '~'
+  bench: 'WER 5.51 (EN Open-ASR †)'
+  license: Apache-2.0
+  best_for: 'tiny fast ASR; smartphone-targeted'
+  status: current
+
 # ── active speaker / diarization (audio → who spoke when) ────────────────────
 
 - name: Light-ASD (audio-visual)
@@ -762,7 +942,7 @@
   type: speaker
   released: '2023-09'
   params_b: 0.0015
-  params_label: ~1.5M
+  params_label: '~1.5M'
   size_gb: 0.002
   size_label: '~2 MB int8'
   context_raw: 0
@@ -834,7 +1014,7 @@
   type: speaker
   released: '2025-06'
   params_b: 0.08
-  params_label: ~80M? (GGUF 147 MB)
+  params_label: '~80M? (GGUF 147 MB)'
   size_gb: 0.15
   size_label: '~0.15 GB (GGUF 147 MB)'
   context_raw: 0

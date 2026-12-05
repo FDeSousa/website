@@ -6,7 +6,7 @@ permalink: /models/
 
 Models that fit on a phone with ~8GiB RAM — what they are, what each one is good for, what to pay, and how to compare them. This page exists because I keep hitting this wall: every model is a number with a marketing deck, and none of the numbers agree. So this is the honest version, maintained by hand and updated periodically rather than streamed live.
 
-Data checked **2026-11-08**. Where a number is vendor-reported it's marked `†`; where I couldn't verify it says `UNVERIFIED` rather than being filled with a plausible-looking lie. Benchmarks don't transfer across vendors, so treat the "Measured" column as *one* signal, never the signal.
+Data checked **2026-12-05**. Where a number is vendor-reported it's marked `†`; where I couldn't verify it says `UNVERIFIED` rather than being filled with a plausible-looking lie. Benchmarks don't transfer across vendors, so treat the "Measured" column as *one* signal, never the signal.
 
 ## the short version
 
@@ -90,16 +90,15 @@ Search, filter by type, click a header to sort. `†` = vendor-reported; `UNVERI
 
 Everything here runs **free** once downloaded — that's the whole point of open weights.
 
-A few also have **hosted** access if you'd rather not self-serve. As of **2026-11-08** (OpenRouter prices, per million tokens prompt / completion):
+A few also have **hosted** access if you'd rather not self-serve. As of **2026-12-05** (OpenRouter prices, per million tokens prompt / completion):
 
 | Model | Prompt | Completion |
 |---|---|---|
-| meta-llama/llama-3.2-1b-instruct | $0.027 | $0.201 |
 | meta-llama/llama-3.2-3b-instruct | $0.05 | $0.33 |
 | google/gemma-3-4b-it | $0.05 | $0.10 |
 | mistralai/ministral-3b-2512 (131K ctx) | $0.10 | $0.10 |
 
-That's it — the rest of this list is legal-but-not-hosted or hosted elsewhere at prices set by each host. Calls/second/subsidisation change; check OpenRouter for the day's number. Self-hosting cost ≈ **$0 (electricity)**. There is no "API price" hiding behind an open download.
+Note the shrink since my last check: **meta-llama/llama-3.2-1b-instruct is no longer listed on OpenRouter** (it was on 2026-11-08 at $0.027/$0.201) — the 1B model is still free to self-host, it's just not hosted there anymore. Everything else here is legal-but-not-hosted or hosted elsewhere at prices set by each host. Calls/second/subsidisation change; check OpenRouter for the day's number. Self-hosting cost ≈ **$0 (electricity)**. There is no "API price" hiding behind an open download.
 
 ## a realistic stack for STT + active speaker + image/video, multilingual
 
@@ -126,6 +125,7 @@ If it were my build: Qwen3-ASR + Nemotron-3-Diarization + Qwen3.5-2B (orchestrat
 - **Qwen2.5-VL-3B** — Qwen Research License, non-commercial (the 7B is Apache-2.0). Excluded.
 - **canary-1b** — CC-BY-NC-4.0. Use **canary-1b-flash / -v2** instead (CC-BY-4.0).
 - **Sortformer v1 (diar_sortformer_4spk-v1)** — CC-BY-NC-4.0. Use **v2** (CC-BY-4.0).
+- **`granite-speech-5.0-470m-turboctc-nc`** — CC-BY-NC-SA-4.0 sibling; use the base `granite-speech-5.0-470m-turboctc` (Apache-2.0).
 - **sherpa-onnx reverb-diarization-v1** (`Revai/..`) — non-commercial. Don't ship in a commercial app.
 - **pyannote weights** — technically MIT/CC-BY but *gated*: account + conditions, contact info flows to pyannote. Legally fine for personal use, read conditions for commercial redistribution.
 - **Gemma 3 / 3n** — Gemma Terms of Use (not Apache). **Gemma 4** moved to Apache.
@@ -134,9 +134,24 @@ If it were my build: Qwen3-ASR + Nemotron-3-Diarization + Qwen3.5-2B (orchestrat
 - **Benchmarks**: every `†` is vendor-reported. Vendor rigs optimistic/in-house evals. Cross-vendor comparisons on the same public benchmark (e.g. Qwen3.5-vs-Gemma4 MMMU) at least use one axis per benchmark. Don't read "97.0 MATH-500" as "superhuman at maths".
 - **Cards lie in both directions**: sometimes the model samples a better number; sometimes they just don't print any. `UNVERIFIED` is the honest comment.
 
+## what changed since the last check (2026-11-08 → 2026-12-05)
+
+Factual diff against primary sources — re-verified every row, updated what moved:
+
+- **added**: `Granite-4.2-3b`, `Granite-speech-5.0-2b`, `Granite-speech-5.0-470m-turboctc`, `granite-docling-v2-500m`, `granite-docling-v2-2b`, `granite-vision-5.0-4b`, `Nemotron-3.5-Bolt-E2B-2GB`, `Qwen3-ASR-1.7B`, `Canary-Qwen-2.5B`, `nemotron-3.5-asr-streaming-0.6b`. The honest takeaway: **you're right, there were real gaps** — my first sweep keyed off well-known names and missed the November 2026 little guys.
+- **pricing corrected**: `meta-llama/llama-3.2-1b-instruct` removed from OpenRouter since my last check; other three prices unchanged.
+- **not added, but checked** (honest gaps — outside scope, or not verifiable):
+  - **Qwen4-35B-A3B** + FP8 — official Qwen, created 2026-12-03, **Apache-2.0**, real first Qwen4 tier; **~57B total / ~3B active MoE** (~37 GB Q4), so not phone-class. **No ≤4B Qwen4 SKU exists**; third-party `Qwen4-27B` repos on HF are placeholders, ignore them. Qwen4-Max itself is hosted/closed.
+  - **`salesforce-sovereign-intelligence/SOV-Transcribe-1`** (not `Salesforce/...`) — created 2026-11-10, Apache-2.0, **26.6B total / 4.6B active MoE incl. audio encoder** — not phone-class; its WER number isn't retrievable as text on the card.
+  - **`nvidia/multitalker-parakeet-streaming-0.6b-v1`** — real streaming multitalker ASR + diarization combo (FastConformer RNNT, NeMo), but **license `other`, no licence file, `README_expired.md`, no param count in metadata** — can't be recommended honestly. Watch it.
+  - **`nvidia/diar_streaming_sortformer_4spk-v2.1`** — created 2025-10-22, updated 2026-09-23, meeting-robustness v2, but **license `other` (unverified)**; v2 (CC-BY-4.0) remains the listed pick.
+  - **`nvidia/nemotron-speech-streaming-en-0.6b`** — English-only streaming sibling, **NVIDIA Open Model License**; we list the multilingual OpenMDW-1.1 nemotron-3.5 version instead.
+  - **`NVIDIA Nemotron-3.5-Transcribe`** — 34B total/4.3B active, not phone-class. **MOSS-Transcribe-Diarize** etc. remain as marked.
+- **honest downgrades on my own claims**: granite-speech / granite-docling / granite-vision numbers live in card *charts* (images), not text → `UNVERIFIED`. `canary-qwen-2.5b` prints card WER 1.61/3.10 (LibriSpeech), not the 5.63% I'd seen second-hand → printed the primary source. Qwen3-ASR-1.7B has no model-index in-repo → both my 6/2026 and 11/2026 numbers carry `†`. Still nothing verified beating `Light-ASD` mAP 94.1 for *true audio-visual active-speaker detection*, and still no plug-and-play open-weight real-time phone diarization beyond the Nemotron/Sortformer DIY path.
+
 ## sources
 
-Model cards, official blogs, tech reports — no third-party comparison sites except where marked. Retrieval **2026-11-08**.
+Model cards, official blogs, tech reports — no third-party comparison sites except where marked. Retrieval **2026-11-08**; re-verified and updated **2026-12-05**.
 
 - Qwen (Qwen3 blog 2025-04-29 · arXiv:2505.09388 · Qwen3.5 Feb 2026 · <https://huggingface.co/Qwen> · <https://qwenlm.github.io/blog/qwen3/>) · Qwen3-VL (arXiv:2511.21631 · <https://github.com/qwenlm/qwen3-vl>) · Qwen3-ASR (arXiv:2601.21337 · <https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf>)
 - Google (Gemma 3 blog 2025-03-12 · <https://arxiv.org/abs/2503.19786> · Gemma 3n guide 2025-06-26 · Gemma 4 blog 2026-04-02 · <https://arxiv.org/abs/2607.02770>)
